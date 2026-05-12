@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consumer Spend Ecosystem Map — NYC + Australia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --au-dark: #0A3D2E;
+  --au-mid: #1D9E75;
+  --au-light: #E1F5EE;
+  --au-accent: #5DCAA5;
+  --nyc-dark: #0C2340;
+  --nyc-mid: #1A5FA8;
+  --nyc-light: #E6F1FB;
+  --nyc-accent: #85B7EB;
+  --ink: #111111;
+  --muted: #6B7280;
+  --border: rgba(0,0,0,0.08);
+  --surface: #F8F7F4;
+  --white: #FFFFFF;
+  --fuel: #BA7517;
+  --cbd: #534AB7;
+  --qsr: #D85A30;
+  --strong-bg: #D4F0E5;
+  --strong-fg: #0F6E56;
+  --mod-bg: #FFF0CC;
+  --mod-fg: #854F0B;
+  --trans: all 0.22s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #F0EEE9;
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── NAVIGATION ─────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(17,17,17,0.97);
+  backdrop-filter: blur(12px);
+  display: flex; align-items: center;
+  padding: 0 2rem; height: 56px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.nav-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 13px;
+  color: #fff; letter-spacing: 0.06em;
+  text-transform: uppercase; margin-right: 2rem;
+  white-space: nowrap;
+}
+.nav-logo span { color: var(--au-accent); }
+.nav-pills {
+  display: flex; gap: 4px; overflow-x: auto;
+  scrollbar-width: none; flex: 1;
+}
+.nav-pills::-webkit-scrollbar { display: none; }
+.nav-pill {
+  padding: 5px 14px; border-radius: 100px;
+  font-size: 12px; font-weight: 500;
+  color: rgba(255,255,255,0.55);
+  cursor: pointer; white-space: nowrap;
+  border: 1px solid transparent;
+  transition: var(--trans);
+  background: transparent;
+}
+.nav-pill:hover { color: #fff; background: rgba(255,255,255,0.07); }
+.nav-pill.active { color: #fff; background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.15); }
+.nav-region {
+  display: flex; gap: 6px; margin-left: auto; padding-left: 1rem;
+}
+.region-btn {
+  padding: 5px 14px; border-radius: 100px;
+  font-size: 12px; font-weight: 600;
+  cursor: pointer; border: 1px solid transparent;
+  transition: var(--trans);
+}
+.region-btn.au { background: var(--au-dark); color: var(--au-accent); }
+.region-btn.nyc { background: var(--nyc-dark); color: var(--nyc-accent); }
+.region-btn.active { opacity: 1; }
+.region-btn:not(.active) { opacity: 0.4; }
+.region-btn.au.active { border-color: var(--au-accent); }
+.region-btn.nyc.active { border-color: var(--nyc-accent); }
+
+/* ── HERO ───────────────────────────────────────────── */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  justify-content: center; align-items: flex-start;
+  padding: 100px 4rem 4rem;
+  background: linear-gradient(135deg, #0D0D0D 0%, #1a1a1a 60%, #111 100%);
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -20%; right: -10%;
+  width: 60vw; height: 60vw;
+  background: radial-gradient(circle, rgba(29,158,117,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -10%; left: 30%;
+  width: 50vw; height: 50vw;
+  background: radial-gradient(circle, rgba(26,95,168,0.10) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--au-accent);
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before {
+  content: ''; display: block;
+  width: 28px; height: 1px; background: var(--au-accent);
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.8rem, 6vw, 5.5rem);
+  font-weight: 800; line-height: 1.0;
+  color: #fff; max-width: 800px;
+  margin-bottom: 2rem;
+}
+.hero h1 em { font-style: normal; color: var(--au-accent); }
+.hero-sub {
+  font-size: 1.1rem; color: rgba(255,255,255,0.45);
+  max-width: 520px; line-height: 1.7;
+  margin-bottom: 3rem;
+}
+.hero-stats {
+  display: flex; gap: 2.5rem; margin-bottom: 3rem;
+}
+.hero-stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.2rem; font-weight: 700; color: #fff;
+  line-height: 1;
+}
+.hero-stat-label {
+  font-size: 11px; color: rgba(255,255,255,0.35);
+  letter-spacing: 0.06em; text-transform: uppercase; margin-top: 4px;
+}
+.hero-cta {
+  display: flex; gap: 12px;
+}
+.btn-primary {
+  padding: 12px 28px; background: var(--au-mid);
+  color: #fff; border-radius: 100px;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer; border: none;
+  transition: var(--trans); text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { background: var(--au-accent); transform: translateY(-1px); }
+.btn-ghost {
+  padding: 12px 28px;
+  color: rgba(255,255,255,0.6); border-radius: 100px;
+  font-size: 14px; font-weight: 500;
+  cursor: pointer; border: 1px solid rgba(255,255,255,0.15);
+  transition: var(--trans); background: transparent;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.3); color: #fff; }
+
+/* ── MAIN CONTENT ──────────────────────────────────── */
+main {
+  padding: 80px 4rem 6rem;
+  max-width: 1400px; margin: 0 auto;
+}
+
+/* ── ECOSYSTEM TABS ─────────────────────────────────── */
+.eco-tabs {
+  display: flex; gap: 6px; margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+.eco-tab {
+  padding: 8px 18px; border-radius: 100px;
+  font-size: 13px; font-weight: 500;
+  cursor: pointer; border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--muted);
+  transition: var(--trans);
+  display: flex; align-items: center; gap: 7px;
+}
+.eco-tab .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+}
+.eco-tab:hover { border-color: rgba(0,0,0,0.18); color: var(--ink); }
+.eco-tab.active {
+  color: var(--ink); font-weight: 600;
+  border-color: transparent;
+}
+
+/* ── SECTION HEADER ─────────────────────────────────── */
+.section-header {
+  margin-bottom: 2rem;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem; font-weight: 700;
+}
+.section-meta {
+  font-size: 12px; color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+/* ── OPERATOR GRID ──────────────────────────────────── */
+.operators-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 16px;
+}
+
+/* ── OPERATOR CARD ──────────────────────────────────── */
+.op-card {
+  background: var(--white);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: var(--trans);
+  cursor: pointer;
+}
+.op-card:hover {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+  transform: translateY(-2px);
+  border-color: rgba(0,0,0,0.12);
+}
+.op-card.expanded { border-color: rgba(0,0,0,0.15); }
+
+.card-top {
+  padding: 1.25rem;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.card-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.card-title-block { flex: 1; min-width: 0; }
+.card-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px; font-weight: 700; line-height: 1.2;
+}
+.card-sub {
+  font-size: 12px; color: var(--muted);
+  margin-top: 3px; line-height: 1.4;
+}
+.card-badges {
+  display: flex; gap: 5px; margin-top: 8px; flex-wrap: wrap;
+}
+.badge {
+  font-size: 10px; font-weight: 500; padding: 2px 9px;
+  border-radius: 100px; letter-spacing: 0.02em;
+}
+.card-density {
+  display: flex; flex-direction: column; align-items: flex-end;
+  gap: 3px; flex-shrink: 0;
+}
+.density-dots { display: flex; gap: 3px; }
+.density-dot { width: 7px; height: 7px; border-radius: 50%; }
+.density-label { font-size: 10px; color: var(--muted); }
+
+/* card details (collapsed) */
+.card-summary {
+  padding: 0 1.25rem 1rem;
+  border-top: 1px solid var(--border);
+  margin-top: 0;
+}
+.card-summary-row {
+  display: flex; gap: 8px; padding: 8px 0;
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  align-items: flex-start;
+}
+.card-summary-row:last-child { border-bottom: none; }
+.card-field-lbl {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted);
+  min-width: 80px; flex-shrink: 0; padding-top: 1px;
+}
+.card-field-val {
+  font-size: 12.5px; color: var(--ink); line-height: 1.45; flex: 1;
+}
+.card-field-val a {
+  color: var(--nyc-mid); text-decoration: none;
+}
+.card-field-val a:hover { text-decoration: underline; }
+
+/* city coverage pills */
+.city-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.city-pill {
+  font-size: 10px; padding: 2px 8px; border-radius: 100px;
+  font-weight: 500;
+}
+.city-pill.strong { background: var(--strong-bg); color: var(--strong-fg); }
+.city-pill.moderate { background: var(--mod-bg); color: var(--mod-fg); }
+.city-pill.light {
+  background: rgba(0,0,0,0.04); color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+/* expand button */
+.card-expand-btn {
+  width: 100%; padding: 8px;
+  text-align: center; font-size: 11px;
+  color: var(--muted); cursor: pointer;
+  border-top: 1px solid var(--border);
+  transition: var(--trans); background: var(--surface);
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+.card-expand-btn:hover { background: rgba(0,0,0,0.04); color: var(--ink); }
+.expand-arrow { transition: transform 0.2s; }
+.expanded .expand-arrow { transform: rotate(180deg); }
+
+/* ── COMPARISON VIEW ────────────────────────────────── */
+.compare-view {
+  display: none;
+}
+.compare-view.active { display: block; }
+
+.compare-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+.compare-col-hdr {
+  padding: 16px 20px;
+  border-radius: 12px 12px 0 0;
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700; color: #fff;
+  display: flex; align-items: center; gap: 10px;
+}
+.compare-flag { font-size: 20px; }
+.compare-table-wrap {
+  border: 1px solid var(--border);
+  border-radius: 0 0 12px 12px;
+  overflow: hidden;
+}
+table.compare-table {
+  width: 100%; border-collapse: collapse; font-size: 12px;
+}
+table.compare-table thead th {
+  padding: 8px 12px; font-size: 10px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--muted); text-align: left;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+table.compare-table tbody td {
+  padding: 10px 12px; border-bottom: 1px solid rgba(0,0,0,0.04);
+  vertical-align: top; line-height: 1.4;
+}
+table.compare-table tbody tr:last-child td { border-bottom: none; }
+table.compare-table tbody tr:hover td { background: rgba(0,0,0,0.015); }
+.t-name { font-weight: 600; font-size: 12.5px; }
+.t-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+/* ── VIEW SWITCHER ──────────────────────────────────── */
+.view-switcher {
+  display: flex; gap: 6px; margin-bottom: 2rem;
+}
+.view-btn {
+  padding: 7px 16px; border-radius: 8px;
+  font-size: 12px; font-weight: 500;
+  cursor: pointer; border: 1px solid var(--border);
+  background: var(--white); color: var(--muted);
+  transition: var(--trans);
+  display: flex; align-items: center; gap: 6px;
+}
+.view-btn.active {
+  background: var(--ink); color: #fff; border-color: var(--ink);
+}
+.view-btn:hover:not(.active) { border-color: rgba(0,0,0,0.2); color: var(--ink); }
+
+/* ── FOOTER ─────────────────────────────────────────── */
+footer {
+  background: var(--ink); color: rgba(255,255,255,0.35);
+  padding: 2rem 4rem;
+  font-size: 12px; line-height: 1.6;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+}
+footer strong { color: rgba(255,255,255,0.7); }
+
+/* ── PRESENTATION MODE ──────────────────────────────── */
+.pres-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(17,17,17,0.95);
+  backdrop-filter: blur(12px);
+  padding: 10px 2rem;
+  display: flex; align-items: center; gap: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  z-index: 200; transition: transform 0.3s;
+}
+.pres-bar.hidden { transform: translateY(100%); }
+.pres-label { font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 0.06em; text-transform: uppercase; }
+.pres-nav { display: flex; gap: 8px; }
+.pres-btn {
+  padding: 6px 16px; border-radius: 100px;
+  font-size: 12px; font-weight: 500;
+  cursor: pointer; border: 1px solid rgba(255,255,255,0.15);
+  color: #fff; background: transparent; transition: var(--trans);
+}
+.pres-btn:hover { background: rgba(255,255,255,0.1); }
+.pres-btn.primary { background: var(--au-mid); border-color: var(--au-mid); }
+.pres-counter {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px; color: rgba(255,255,255,0.3);
+  margin-left: auto;
+}
+.pres-toggle {
+  position: fixed; bottom: 1rem; right: 1rem;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--ink); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 16px; z-index: 201;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: var(--trans);
+}
+.pres-toggle:hover { transform: scale(1.08); }
+
+/* ── UTILITIES ──────────────────────────────────────── */
+.hidden { display: none !important; }
+.section-block { display: none; }
+.section-block.active { display: block; }
+.fade-in { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Consumer <span>Spend</span> Map</div>
+  <div class="nav-pills" id="nav-pills">
+    <div class="nav-pill active" onclick="navTo('hero')">Overview</div>
+    <div class="nav-pill" onclick="navTo('grocery')">Grocery</div>
+    <div class="nav-pill" onclick="navTo('pharmacy')">Pharmacy</div>
+    <div class="nav-pill" onclick="navTo('qsr')">QSR</div>
+    <div class="nav-pill" onclick="navTo('financial')">Financial</div>
+    <div class="nav-pill" onclick="navTo('convenience')">Convenience</div>
+    <div class="nav-pill" onclick="navTo('compare')">Side-by-Side</div>
+  </div>
+  <div class="nav-region">
+    <div class="region-btn au active" id="btn-au" onclick="setRegion('au')">🇦🇺 Australia</div>
+    <div class="region-btn nyc active" id="btn-nyc" onclick="setRegion('nyc')">🗽 NYC</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-eyebrow">Research Deck — Consumer Infrastructure</div>
+  <h1>Consumer Spend<br><em>Ecosystem</em><br>Map</h1>
+  <p class="hero-sub">5 comparable ecosystems across New York City and Australia — grocery, pharmacy, QSR, financial services, and convenience — normalized for chain structure, socioeconomic tier, store density, and city coverage.</p>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-num">50</div>
+      <div class="hero-stat-label">Operators profiled</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">10</div>
+      <div class="hero-stat-label">Markets covered</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">5</div>
+      <div class="hero-stat-label">Ecosystems</div>
+    </div>
+    <div>
+      <div class="hero-stat-num">2</div>
+      <div class="hero-stat-label">Regions</div>
+    </div>
+  </div>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="navTo('convenience')">Explore Ecosystems ↓</button>
+    <button class="btn-ghost" onclick="togglePres()">▶ Presentation Mode</button>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main>
+
+<!-- VIEW CONTROLS -->
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:1rem;" id="main-controls">
+  <div class="view-switcher">
+    <button class="view-btn active" id="btn-cards" onclick="setView('cards')">
+      ⊞ Cards
+    </button>
+    <button class="view-btn" id="btn-table" onclick="setView('table')">
+      ≡ Table
+    </button>
+    <button class="view-btn" id="btn-compare" onclick="navTo('compare')">
+      ⇌ Compare
+    </button>
+  </div>
+  <div class="eco-tabs" id="eco-tabs">
+    <div class="eco-tab active" data-eco="convenience" onclick="setEco('convenience')"><span class="dot" style="background:var(--fuel)"></span>Convenience</div>
+    <div class="eco-tab" data-eco="grocery" onclick="setEco('grocery')"><span class="dot" style="background:var(--au-mid)"></span>Grocery</div>
+    <div class="eco-tab" data-eco="pharmacy" onclick="setEco('pharmacy')"><span class="dot" style="background:var(--cbd)"></span>Pharmacy</div>
+    <div class="eco-tab" data-eco="qsr" onclick="setEco('qsr')"><span class="dot" style="background:var(--qsr)"></span>QSR</div>
+    <div class="eco-tab" data-eco="financial" onclick="setEco('financial')"><span class="dot" style="background:var(--nyc-mid)"></span>Financial</div>
+  </div>
+</div>
+
+<!-- SECTION BLOCKS -->
+<div id="section-convenience" class="section-block active"></div>
+<div id="section-grocery" class="section-block"></div>
+<div id="section-pharmacy" class="section-block"></div>
+<div id="section-qsr" class="section-block"></div>
+<div id="section-financial" class="section-block"></div>
+
+<!-- COMPARE VIEW -->
+<div id="compare" class="compare-view">
+  <div class="section-header">
+    <div>
+      <div class="section-title">Side-by-Side Comparison</div>
+      <div class="section-meta" style="margin-top:6px">AU cities vs NYC boroughs — same ecosystem, normalized tier logic</div>
+    </div>
+    <div class="eco-tabs" style="margin-bottom:0">
+      <div class="eco-tab active" data-ceco="convenience" onclick="setCompareEco('convenience')"><span class="dot" style="background:var(--fuel)"></span>Convenience</div>
+      <div class="eco-tab" data-ceco="grocery" onclick="setCompareEco('grocery')"><span class="dot" style="background:var(--au-mid)"></span>Grocery</div>
+      <div class="eco-tab" data-ceco="pharmacy" onclick="setCompareEco('pharmacy')"><span class="dot" style="background:var(--cbd)"></span>Pharmacy</div>
+      <div class="eco-tab" data-ceco="qsr" onclick="setCompareEco('qsr')"><span class="dot" style="background:var(--qsr)"></span>QSR</div>
+      <div class="eco-tab" data-ceco="financial" onclick="setCompareEco('financial')"><span class="dot" style="background:var(--nyc-mid)"></span>Financial</div>
+    </div>
+  </div>
+  <div class="compare-grid" id="compare-grid"></div>
+</div>
+
+</main>
+
+<footer>
+  <div><strong>Consumer Spend Ecosystem Map</strong> — NYC + Australia<br>Data sourced from public company filings, Wikipedia, LinkedIn, and industry research. Store counts are approximate.</div>
+  <div style="text-align:right">5 ecosystems · 10 markets · 50 operators profiled</div>
+</footer>
+
+<!-- PRESENTATION BAR -->
+<div class="pres-bar hidden" id="pres-bar">
+  <span class="pres-label">Presentation</span>
+  <div class="pres-nav">
+    <button class="pres-btn" onclick="presNav(-1)">← Prev</button>
+    <button class="pres-btn primary" onclick="presNav(1)">Next →</button>
+  </div>
+  <span class="pres-counter" id="pres-counter">1 / 7</span>
+  <button class="pres-btn" style="margin-left:1rem" onclick="togglePres()">Exit</button>
+</div>
+<div class="pres-toggle" onclick="togglePres()" title="Presentation mode">▶</div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════════════════
+
+const ECOS = {
+  convenience: {
+    label: 'Convenience & Fuel Retail',
+    color: '#BA7517',
+    au: [
+      { name:'7-Eleven Australia', sub:'National franchise c-store', icon:'🏪', tier:'National', format:'Franchise',
+        stores:'750+', density:5, densityLabel:'Saturated',
+        owner:'Withers & Barlow families (private); licensed from 7-Eleven Inc. (Seven & i Holdings, Japan)',
+        hq:'357 Ferntree Gully Rd, Notting Hill VIC 3168', web:'7eleven.com.au',
+        founded:'1977 (AU launch)',
+        cities:[{c:'Melbourne',s:'strong'},{c:'Sydney',s:'strong'},{c:'Brisbane',s:'strong'},{c:'Perth',s:'moderate'},{c:'Adelaide',s:'moderate'}],
+        note:'VIC-origin; fuel + coffee culture; ownership sale process ongoing. Largest organised petrol-c-store in AU.' },
+      { name:'EzyMart', sub:'CBD & high-footfall urban', icon:'🛒', tier:'CBD/Urban', format:'Franchise',
+        stores:'490', density:4, densityLabel:'Dense (urban)',
+        owner:'Maher Magableh (founder-CEO, Jordanian-Australian). Privately held.',
+        hq:'82–90 Belmore Rd North, Riverwood NSW 2210', web:'ezymart.net.au',
+        founded:'2001, Bondi Beach NSW',
+        cities:[{c:'Sydney',s:'strong'},{c:'Melbourne',s:'strong'},{c:'Brisbane',s:'moderate'},{c:'Adelaide',s:'moderate'},{c:'Perth',s:'light'}],
+        note:'Closest AU analog to NYC bodega density logic. CBDs, universities, hospitals, transport hubs. No WA presence.' },
+      { name:'City Convenience Store', sub:'Sydney CBD pioneer', icon:'🏙️', tier:'CBD/Urban', format:'Owner-operated',
+        stores:'160+', density:3, densityLabel:'Dense (CBD only)',
+        owner:'Jamal Gebara (founder). Private family business since 1996.',
+        hq:'755 George St, Haymarket NSW 2000', web:'cityconveniencestore.com',
+        founded:'1996, Sydney CBD',
+        cities:[{c:'Sydney',s:'strong'},{c:'Melbourne',s:'light'},{c:'Brisbane',s:'light'},{c:'Perth',s:'light'}],
+        note:"Locked up prime Pitt/George/Castlereagh St real estate before competitors moved. Growth now driven by Sydney CBD residential densification." },
+      { name:'NightOwl Convenience', sub:"AU's first 24hr brand (1975)", icon:'🦉', tier:'Regional', format:'Franchise',
+        stores:'85+', density:3, densityLabel:'Moderate (QLD)',
+        owner:'Think Convenience Pty Ltd (private). Bought by David Hodge 2001.',
+        hq:'Level 3, 8 Baildon St, Kangaroo Point QLD 4169', web:'nightowl.com.au',
+        founded:'1975, Auchenflower Brisbane — predated 7-Eleven AU by 12 months',
+        cities:[{c:'Brisbane',s:'strong'},{c:'Sydney',s:'light'},{c:'Perth',s:'light'},{c:'Melbourne',s:'light'}],
+        note:"~70% of stores in SE QLD. 41+ BP fuel sites. Structural analog to NYC bodegas in QLD: 24hr, late-night essential workers, students." },
+      { name:'OTR / Viva Energy', sub:'Adelaide-dominant; expanding via Viva', icon:'⛽', tier:'Fuel-Linked', format:'Corporate',
+        stores:'184+ OTR; absorbing ~700 Coles Express', density:4, densityLabel:'Saturated (SA)',
+        owner:'Viva Energy Group Ltd (ASX: VEA). Acquired OTR from Shahin family/Peregrine for A$1.15B, March 2024.',
+        hq:'720 Bourke St, Docklands VIC 3008 (Viva HQ)', web:'otr.com.au',
+        founded:'1999 (OTR brand); Viva acquisition 2024',
+        cities:[{c:'Adelaide',s:'strong'},{c:'Melbourne',s:'moderate'},{c:'Sydney',s:'light'},{c:'Perth',s:'light'},{c:'Brisbane',s:'light'}],
+        note:"Biggest AU c-store M&A story of 2024. Near-monopoly in Adelaide. Absorbing Coles Express sites nationally — watch for rapid density increase." },
+      { name:'Ampol / Foodary', sub:"AU's largest fuel network", icon:'🔴', tier:'Fuel-Linked', format:'Corporate',
+        stores:'1,900+ fuel sites', density:5, densityLabel:'Saturated (national)',
+        owner:'Ampol Ltd (ASX: ALD). Formerly Caltex Australia; rebranded 2020.',
+        hq:'29 Bourke Rd, Alexandria NSW 2015', web:'ampol.com.au',
+        founded:'1936 (Caltex AU); Ampol rebrand 2020',
+        cities:[{c:'Sydney',s:'strong'},{c:'Melbourne',s:'strong'},{c:'Brisbane',s:'strong'},{c:'Perth',s:'strong'},{c:'Adelaide',s:'strong'}],
+        note:'Foodary fresh food sub-brand layered onto high-traffic sites. Also operates Ampol Woolworths co-branded metro convenience.' },
+      { name:'Woolworths Metro', sub:'Supermarket entering urban c-store', icon:'🟢', tier:'National', format:'Corporate',
+        stores:'90+', density:3, densityLabel:'Growing',
+        owner:'Woolworths Group Ltd (ASX: WOW)',
+        hq:'1 Woolworths Way, Bella Vista NSW 2153', web:'woolworths.com.au',
+        founded:'2013 (Metro launch)',
+        cities:[{c:'Sydney',s:'strong'},{c:'Melbourne',s:'strong'},{c:'Brisbane',s:'moderate'},{c:'Perth',s:'moderate'},{c:'Adelaide',s:'light'}],
+        note:'Fresh food-led; CBD, transit, residential corridors. Supply chain advantage over independent EzyMart/City Convenience operators.' },
+      { name:'bp Connect', sub:'Legacy fuel-c-store in transition', icon:'🟡', tier:'Fuel-Linked', format:'Corporate franchise',
+        stores:'300+ (transitioning)', density:3, densityLabel:'Moderate (declining)',
+        owner:'bp plc (UK; NYSE: BP)',
+        hq:'717 Bourke St, Docklands VIC 3008', web:'bp.com.au',
+        founded:'AU fuel 1920s; Connect format ~2000',
+        cities:[{c:'Sydney',s:'moderate'},{c:'Melbourne',s:'moderate'},{c:'Brisbane',s:'moderate'},{c:'Perth',s:'moderate'},{c:'Adelaide',s:'light'}],
+        note:'Structurally in flux: Viva Energy/OTR absorbing former bp-NightOwl and Coles Express sites. Brand consistency uncertain.' },
+    ],
+    nyc: [
+      { name:'7-Eleven NYC', sub:'National c-store chain', icon:'🏪', tier:'National', format:'Franchise',
+        stores:'200+', density:5, densityLabel:'Saturated',
+        owner:'7-Eleven Inc. / franchisees (Ito-Yokado/7i Holdings, Japan)',
+        hq:'3200 Hackberry Rd, Irving TX 75063', web:'7-eleven.com',
+        founded:'1927 (US); NYC expansion 1970s',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Brooklyn',s:'strong'},{c:'Queens',s:'strong'},{c:'Bronx',s:'strong'}],
+        note:'Transit corridor saturation; Midtown and outer borough workers. 24hr. Strong in Queens and Bronx immigrant corridors.' },
+      { name:'NYC Bodegas', sub:'13,000+ independent corner stores', icon:'🏬', tier:'Independent', format:'Independent',
+        stores:'13,000+', density:5, densityLabel:'Saturated (city-wide)',
+        owner:'Various independent operators (predominantly Dominican, Arab, Korean owners)',
+        hq:'No single HQ — distributed ownership', web:'—',
+        founded:'20th century tradition; peak 1980s–2000s',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Brooklyn',s:'strong'},{c:'Queens',s:'strong'},{c:'Bronx',s:'strong'},{c:'Staten Island',s:'strong'}],
+        note:"Irreplaceable neighborhood infrastructure. Essential worker staple. No formal loyalty layer. The defining NYC convenience format with no true AU equivalent at scale." },
+      { name:'Pret A Manger NYC', sub:'Commuter & office food', icon:'☕', tier:'Urban/Commuter', format:'Corporate',
+        stores:'90+', density:4, densityLabel:'Dense (Manhattan)',
+        owner:'JAB Holding Company (Luxembourg, private)',
+        hq:'1400 Broadway, New York NY 10018', web:'pret.com',
+        founded:'1983 (London); NYC 1996',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Brooklyn',s:'light'}],
+        note:'Midtown / FiDi dominant. Captures office worker and commuter spend. Expanding into residential areas post-WFH shift.' },
+      { name:'Gristedes', sub:'Declining NYC mid-tier grocery/conv', icon:'🏪', tier:'Regional', format:'Private',
+        stores:'30+', density:2, densityLabel:'Moderate',
+        owner:'John Catsimatidis (United Refining Co.)',
+        hq:'823 11th Ave, New York NY 10019', web:'gristedes.com',
+        founded:'1888 NYC',
+        cities:[{c:'Manhattan',s:'strong'}],
+        note:'Shrinking footprint; upper-income Manhattan corridors. Legacy brand facing pressure from Whole Foods and Trader Joe\'s.' },
+      { name:'OTG / Transit Retail', sub:'Airport & transit food retail', icon:'✈️', tier:'Transit', format:'Private',
+        stores:'JFK, LGA, EWR', density:2, densityLabel:'Moderate (transit)',
+        owner:'OTG Management LLC (VC-backed)',
+        hq:'7 Penn Plaza, New York NY 10001', web:'otgexp.com',
+        founded:'1996',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Queens',s:'strong'}],
+        note:'Transit-linked retail; targets travellers and airport workers. JFK/LGA operator. Tech-forward ordering at gate.' },
+    ]
+  },
+  grocery: {
+    label: 'Grocery & Supermarket',
+    color: '#1D9E75',
+    au: [
+      { name:'Woolworths Supermarkets', sub:'Market leader, 32.5% share', icon:'🟢', tier:'Mass–Premium', format:'Corporate',
+        stores:'~995', density:5, densityLabel:'Saturated',
+        owner:'Woolworths Group Ltd (ASX: WOW)',
+        hq:'1 Woolworths Way, Bella Vista NSW 2153', web:'woolworths.com.au',
+        founded:'1924 Sydney',
+        cities:[{c:'Sydney',s:'strong'},{c:'Melbourne',s:'strong'},{c:'Brisbane',s:'strong'},{c:'Perth',s:'strong'},{c:'Adelaide',s:'strong'}],
+        note:'Largest AU retailer by revenue. Everyday Rewards loyalty. 2024 ACCC pricing investigation. Analog to Kroger/Safeway in US market position.' },
+      { name:'Coles', sub:'28% market share; Melbourne-origin', icon:'🔴', tier:'Mass–Premium', format:'Corporate',
+        stores:'~850', density:5, densityLabel:'Saturated',
+        owner:'Coles Group Ltd (ASX: COL)',
+        hq:'800 Toorak Rd, Hawthorn East VIC 3123', web:'coles.com.au',
+        founded:'1914, Collingwood VIC',
+        cities:[{c:'Melbourne',s:'strong'},{c:'Sydney',s:'strong'},{c:'Brisbane',s:'strong'},{c:'Perth',s:'strong'},{c:'Adelaide',s:'strong'}],
+        note:'Founded 1914 Collingwood. Flybuys loyalty. "Colesworth" duopoly with Woolworths controls ~65% of grocery market.' },
+      { name:'ALDI Australia', sub:'Discount disruptor; ~10% share', icon:'🅰️', tier:'Discount', format:'Corporate',
+        stores:'~600', density:4, densityLabel:'Dense',
+        owner:'ALDI Süd (private, Germany)',
+        hq:'3 Macquarie Pl, Sydney NSW 2000 (regional ops)', web:'aldi.com.au',
+        founded:'2001 (AU entry)',
+        cities:[{c:'Sydney',s:'strong'},{c:'Melbourne',s:'strong'},{c:'Brisbane',s:'strong'},{c:'Perth',s:'strong'},{c:'Adelaide',s:'strong'}],
+        note:'No WA until 2016. No loyalty program. Private label-dominant. Strong price positioning eroding Colesworth share.' },
+      { name:'IGA / Metcash', sub:'1,400+ independent stores', icon:'🏪', tier:'Mid-Market', format:'Co-op/Corporate',
+        stores:'1,400+', density:3, densityLabel:'Moderate',
+        owner:'Metcash Ltd (ASX: MTS)',
+        hq:'1 Thomas Holt Dr, Macquarie Park NSW 2113', web:'iga.com.au',
+        founded:'1988 (AU IGA launch)',
+        cities:[{c:'Sydney',s:'strong'},{c:'Melbourne',s:'strong'},{c:'Brisbane',s:'strong'},{c:'Perth',s:'strong'},{c:'Adelaide',s:'strong'}],
+        note:'Fills suburban/regional gaps. Foodland banner in SA. Independent operator model. Structural analog to Key Food NYC.' },
+      { name:'Harris Farm Markets', sub:'Premium produce; NSW only', icon:'🥬', tier:'Premium', format:'Private family',
+        stores:'35+', density:2, densityLabel:'Light',
+        owner:'Harris Farm (private family)',
+        hq:'6 Railway Pde, Villawood NSW 2163', web:'harrisfarm.com.au',
+        founded:'1971 NSW',
+        cities:[{c:'Sydney',s:'strong'}],
+        note:'NSW-only. Premium produce and specialty. Cult following. Structural analog to Trader Joe\'s in positioning and demographic.' },
+    ],
+    nyc: [
+      { name:'Key Food', sub:'265+ stores; all 5 boroughs', icon:'🏪', tier:'Mid-Market (co-op)', format:'Co-operative',
+        stores:'265+', density:4, densityLabel:'Dense',
+        owner:'Key Food Stores Co-operative Inc. (est. 1937)',
+        hq:'1200 South Ave, Ste 103, Staten Island NY 10314', web:'keyfood.com',
+        founded:'1937',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Brooklyn',s:'strong'},{c:'Queens',s:'strong'},{c:'Bronx',s:'strong'},{c:'Staten Island',s:'strong'}],
+        note:'All 5 boroughs. Working-class to mid-market. Member-owned independent stores. Banners include Food Universe, Gala Fresh, Food Dynasty.' },
+      { name:'C-Town / Associated', sub:'Value grocery; Bronx-heavy', icon:'🏬', tier:'Value', format:'Private',
+        stores:'~100+', density:3, densityLabel:'Moderate',
+        owner:'Krasdale Foods Inc.',
+        hq:'65 W Red Oak Ln, White Plains NY 10604', web:'ctownsupermarkets.com',
+        founded:'1975',
+        cities:[{c:'Brooklyn',s:'moderate'},{c:'Queens',s:'moderate'},{c:'Bronx',s:'strong'}],
+        note:'Dense in low-income and Hispanic neighborhoods. Bronx-dominant. Covers food deserts overlooked by major chains.' },
+      { name:'Bravo Supermarkets', sub:'Caribbean/Latino-focused', icon:'🌴', tier:'Value', format:'Co-operative',
+        stores:'~50+', density:3, densityLabel:'Moderate',
+        owner:'Associated Wholesale Grocers (co-op)',
+        hq:'5000 Kansas Ave, Kansas City KS 66106', web:'bravosupermarkets.com',
+        founded:'1990s',
+        cities:[{c:'Brooklyn',s:'strong'},{c:'Queens',s:'moderate'},{c:'Bronx',s:'moderate'}],
+        note:'Caribbean and Latino-focused product range. Food desert coverage in outer boroughs. Community anchor role.' },
+      { name:"Trader Joe's NYC", sub:'Premium mid-market; cult following', icon:'🌺', tier:'Mid-Premium', format:'Corporate',
+        stores:'16', density:2, densityLabel:'Light',
+        owner:'Aldi Nord (private, Germany)',
+        hq:'800 S Shamrock Ave, Monrovia CA 91016', web:'traderjoes.com',
+        founded:'1967 (US); NYC expansion 1990s',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Brooklyn',s:'moderate'},{c:'Queens',s:'moderate'}],
+        note:'16 NYC locations. Upper-mid positioning. Cult following. Private label dominant. AU analog: Harris Farm Markets.' },
+      { name:'Whole Foods NYC', sub:'Premium organic; Amazon-owned', icon:'🌿', tier:'Premium', format:'Corporate',
+        stores:'17', density:2, densityLabel:'Light',
+        owner:'Amazon (NASDAQ: AMZN)',
+        hq:'1 Whole Foods Way, Austin TX 78703', web:'wholefoodsmarket.com',
+        founded:'1980 (US); NYC 2004',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Brooklyn',s:'moderate'}],
+        note:'17 NYC stores. Premium organic. Expanding Daily Shop micro-format 2024–25 (Upper East Side, Hell\'s Kitchen, StuyTown).' },
+    ]
+  },
+  pharmacy: {
+    label: 'Pharmacy & Health Retail',
+    color: '#534AB7',
+    au: [
+      { name:'Chemist Warehouse', sub:'Dominant discount pharmacy', icon:'💊', tier:'Discount', format:'Corporate',
+        stores:'600+', density:5, densityLabel:'Saturated',
+        owner:'Chemist Warehouse Group (ASX: CWG; ASX-listed 2024)',
+        hq:'1 Prime Dr, Keilor East VIC 3033', web:'chemistwarehouse.com.au',
+        founded:'2000 Melbourne',
+        cities:[{c:'Sydney',s:'strong'},{c:'Melbourne',s:'strong'},{c:'Brisbane',s:'strong'},{c:'Perth',s:'strong'},{c:'Adelaide',s:'strong'}],
+        note:'ASX-listed 2024. Aggressive pricing. 600+ stores. Market leader by volume. Beauty + health dominant alongside core pharmacy.' },
+      { name:'Priceline Pharmacy', sub:'Beauty-health hybrid; 470+ stores', icon:'💄', tier:'Mid-Market', format:'Corporate',
+        stores:'470+', density:4, densityLabel:'Dense',
+        owner:'Australian Pharmaceutical Industries / Wesfarmers',
+        hq:'115 Duffy St, Burwood VIC 3125', web:'priceline.com.au',
+        founded:'1982',
+        cities:[{c:'Sydney',s:'strong'},{c:'Melbourne',s:'strong'},{c:'Brisbane',s:'strong'},{c:'Perth',s:'strong'},{c:'Adelaide',s:'strong'}],
+        note:'Sister Club loyalty program. Strong female consumer positioning. Beauty and health equally weighted with dispensary.' },
+      { name:'Terry White Chemmart', sub:'QLD-origin franchise; 500+ stores', icon:'🏥', tier:'Mid-Market', format:'Franchise',
+        stores:'500+', density:3, densityLabel:'Moderate',
+        owner:'Australian Pharmaceutical Industries / Wesfarmers',
+        hq:'115 Duffy St, Burwood VIC 3125', web:'terrywhitechemmart.com.au',
+        founded:'1963 Brisbane',
+        cities:[{c:'Brisbane',s:'strong'},{c:'Sydney',s:'moderate'},{c:'Melbourne',s:'moderate'},{c:'Perth',s:'moderate'}],
+        note:'QLD-origin; former independent co-op absorbed into API/Wesfarmers ecosystem. Franchise model remains.' },
+      { name:'Amcal / Guardian', sub:'Community pharmacy banner network', icon:'🏪', tier:'Community', format:'Banner group',
+        stores:'350+', density:2, densityLabel:'Moderate',
+        owner:'EBOS Group (ASX: EBO)',
+        hq:'Sydney NSW (distribution HQ)', web:'amcal.com.au',
+        founded:'1960s',
+        cities:[{c:'Sydney',s:'strong'},{c:'Melbourne',s:'moderate'},{c:'Brisbane',s:'moderate'},{c:'Adelaide',s:'moderate'}],
+        note:'Community pharmacy-first. 350+ banner stores. Not discount-led. Professional dispensary focus. Captures suburban community.' },
+      { name:'Soul Pattinson Chemist', sub:'Premium traditional dispensary', icon:'⚗️', tier:'Premium', format:'Corporate',
+        stores:'50+', density:1, densityLabel:'Sparse',
+        owner:'Washington H. Soul Pattinson (ASX: SOL)',
+        hq:'Level 1, 160 Pitt St, Sydney NSW 2000', web:'soulpattinson.com.au',
+        founded:'1872 Sydney',
+        cities:[{c:'Sydney',s:'strong'},{c:'Melbourne',s:'moderate'}],
+        note:'Premium traditional format. ASX-listed holding company. Very selective footprint. High-income suburban focus.' },
+    ],
+    nyc: [
+      { name:'Duane Reade / Walgreens', sub:"NYC's dominant pharmacy; 250+ stores", icon:'💊', tier:'Mass Market', format:'Corporate',
+        stores:'250+', density:5, densityLabel:'Saturated',
+        owner:'Walgreens Boots Alliance (NASDAQ: WBA)',
+        hq:'200 Wilmot Rd, Deerfield IL 60015', web:'walgreens.com',
+        founded:'1960 (Duane Reade NYC)',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Brooklyn',s:'strong'},{c:'Queens',s:'strong'},{c:'Bronx',s:'strong'},{c:'Staten Island',s:'strong'}],
+        note:"NYC's dominant pharmacy chain. 250+ Duane Reade-branded stores. Manhattan saturation. Acquired by Walgreens 2010." },
+      { name:'CVS Health', sub:'All 5 boroughs; Aetna integration', icon:'🏥', tier:'Mass Market', format:'Corporate',
+        stores:'~150+', density:4, densityLabel:'Dense',
+        owner:'CVS Health Corp (NYSE: CVS)',
+        hq:'One CVS Dr, Woonsocket RI 02895', web:'cvs.com',
+        founded:'1963; NYC expansion 1990s',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Brooklyn',s:'strong'},{c:'Queens',s:'strong'},{c:'Bronx',s:'strong'}],
+        note:'Strong outer borough presence. Aetna parent gives health services integration. MinuteClinic format expanding.' },
+      { name:'Rite Aid NYC', sub:'Post-bankruptcy; outer boroughs', icon:'🔴', tier:'Mass Market', format:'Corporate',
+        stores:'~50+', density:2, densityLabel:'Light',
+        owner:'Rite Aid Corp (post-Ch.11 restructured)',
+        hq:'1200 Intrepid Ave, Philadelphia PA 19112', web:'riteaid.com',
+        founded:'1962; NYC 1980s',
+        cities:[{c:'Brooklyn',s:'light'},{c:'Queens',s:'light'},{c:'Bronx',s:'light'}],
+        note:'Significantly reduced post-Chapter 11. Remaining stores in outer boroughs. Brand viability uncertain.' },
+      { name:'Northwell Health Pharmacy', sub:'Clinical / hospital-linked', icon:'🏨', tier:'Clinical/Premium', format:'Non-profit',
+        stores:'~20+', density:1, densityLabel:'Sparse',
+        owner:'Northwell Health (non-profit)',
+        hq:'2600 Marcus Ave, New Hyde Park NY 11042', web:'northwell.edu',
+        founded:'1990s',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Queens',s:'light'},{c:'Bronx',s:'light'}],
+        note:'Hospital-linked specialty pharmacy. High-income and clinical patient focus. Not traditional retail pharmacy.' },
+      { name:'Village Apothecary', sub:'Premium independent; West Village', icon:'⚗️', tier:'Premium Independent', format:'Independent',
+        stores:'~10+', density:1, densityLabel:'Sparse',
+        owner:'Various independent owners',
+        hq:'346 Bleecker St, New York NY 10014', web:'villageapothecary.com',
+        founded:'1970s',
+        cities:[{c:'Manhattan',s:'strong'}],
+        note:'Premium independent pharmacies. West Village / UWS concierge-tier clientele. Personal service, curated health products.' },
+    ]
+  },
+  qsr: {
+    label: 'QSR & Fast Casual',
+    color: '#D85A30',
+    au: [
+      { name:"McDonald's Australia", sub:'1,000+ stores; drive-thru dominant', icon:'🍔', tier:'Value', format:'Franchise',
+        stores:'1,000+', density:5, densityLabel:'Saturated',
+        owner:"McDonald's Corp + franchisees",
+        hq:'25 Dorcas St, South Melbourne VIC 3205 (AU ops)', web:'mcdonalds.com.au',
+        founded:'1971 (AU entry)',
+        cities:[{c:'Sydney',s:'strong'},{c:'Melbourne',s:'strong'},{c:'Brisbane',s:'strong'},{c:'Perth',s:'strong'},{c:'Adelaide',s:'strong'}],
+        note:'Drive-thru dominant vs NYC walk-in model. 24hr in suburban locations. McCafé coffee significant revenue stream in AU.' },
+      { name:"Grill'd", sub:'Premium QSR burger; Shake Shack analog', icon:'🍔', tier:'Mid-Premium', format:'Private',
+        stores:'~170', density:3, densityLabel:'Moderate',
+        owner:"Grill'd Pty Ltd (private)",
+        hq:'88 Jolimont St, East Melbourne VIC 3002', web:'grilld.com.au',
+        founded:'2004 Melbourne',
+        cities:[{c:'Melbourne',s:'strong'},{c:'Sydney',s:'strong'},{c:'Brisbane',s:'strong'},{c:'Perth',s:'strong'},{c:'Adelaide',s:'strong'}],
+        note:'AU-born premium burger. Melbourne-origin. Structural analog to Shake Shack in positioning, demo, and price point.' },
+      { name:'Schnitz', sub:'Schnitzel fast casual; Melbourne-origin', icon:'🥩', tier:'Mid-Market', format:'Private',
+        stores:'100+', density:3, densityLabel:'Moderate',
+        owner:'Schnitz Operations Pty Ltd (private)',
+        hq:'Level 2, 565 Bourke St, Melbourne VIC 3000', web:'schnitz.com.au',
+        founded:'2010 Melbourne',
+        cities:[{c:'Melbourne',s:'strong'},{c:'Sydney',s:'moderate'},{c:'Brisbane',s:'moderate'},{c:'Perth',s:'moderate'},{c:'Adelaide',s:'moderate'}],
+        note:'Schnitzel fast casual. Melbourne-origin. Suburban Westfield mall-heavy. No NYC equivalent — uniquely AU cultural format.' },
+      { name:"Roll'd", sub:'Vietnamese fast casual', icon:'🍜', tier:'Mid-Market', format:'Private',
+        stores:'100+', density:2, densityLabel:'Moderate',
+        owner:"Roll'd Australia Pty Ltd (founder-led, private)",
+        hq:'Level 1, 267 Collins St, Melbourne VIC 3000', web:'rolld.com.au',
+        founded:'2012 Melbourne',
+        cities:[{c:'Melbourne',s:'strong'},{c:'Sydney',s:'moderate'},{c:'Brisbane',s:'moderate'}],
+        note:'Vietnamese fast casual. CBD and inner suburban. Structural analog to Halal Guys in NYC — culturally-rooted food made accessible at scale.' },
+      { name:"Nando's Australia", sub:"Peri-peri chicken; 260+ stores", icon:'🐓', tier:'Mid-Premium', format:'Corporate',
+        stores:'260+', density:3, densityLabel:'Moderate',
+        owner:"Nando's Group Holdings (private, South African)",
+        hq:'170 Bridgeport Rd, Tullamarine VIC 3043', web:'nandos.com.au',
+        founded:'1990 (AU entry)',
+        cities:[{c:'Sydney',s:'strong'},{c:'Melbourne',s:'strong'},{c:'Brisbane',s:'strong'},{c:'Perth',s:'strong'},{c:'Adelaide',s:'strong'}],
+        note:'Peri-peri chicken. Westfield anchor strategy. All major AU cities. South African-owned. Mid-premium positioning.' },
+    ],
+    nyc: [
+      { name:"McDonald's NYC", sub:'230+ stores; all 5 boroughs', icon:'🍔', tier:'Value', format:'Franchise',
+        stores:'230+', density:5, densityLabel:'Saturated',
+        owner:"McDonald's Corp + franchisees",
+        hq:'110 N Carpenter St, Chicago IL 60607', web:'mcdonalds.com',
+        founded:'1955 (US); NYC 1970s',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Brooklyn',s:'strong'},{c:'Queens',s:'strong'},{c:'Bronx',s:'strong'},{c:'Staten Island',s:'strong'}],
+        note:'All 5 boroughs. 24hr in transit hubs. Value anchor for essential workers. Walk-in dominant vs AU drive-thru model.' },
+      { name:'Shake Shack', sub:'NYC-born premium QSR', icon:'🍔', tier:'Premium', format:'Corporate',
+        stores:'30+', density:3, densityLabel:'Moderate',
+        owner:'Shake Shack Inc. (NYSE: SHAK)',
+        hq:'225 Varick St, New York NY 10014', web:'shakeshack.com',
+        founded:'2004 NYC (Madison Square Park)',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Brooklyn',s:'moderate'},{c:'Queens',s:'light'}],
+        note:'NYC-born. Premium positioning. 30+ NYC locations. Manhattan and BK high density. AU analog: Grill\'d.' },
+      { name:'Halal Guys', sub:'Street cart culture + brick-and-mortar', icon:'🌯', tier:'Mid-Market', format:'Franchise + carts',
+        stores:'10+ brick; 100s of carts', density:4, densityLabel:'Dense (carts)',
+        owner:'The Halal Guys Inc. + independent cart operators',
+        hq:'307 W 53rd St, New York NY 10019', web:'thehalalguys.com',
+        founded:'1990 NYC (cart on 53rd & 6th)',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Queens',s:'moderate'},{c:'Brooklyn',s:'moderate'}],
+        note:'Street cart culture. Diverse food infrastructure. AU analog: Roll\'d — culturally-rooted food at accessible price and format.' },
+      { name:'Sweetgreen', sub:'Premium fast casual salad', icon:'🥗', tier:'Premium', format:'Corporate',
+        stores:'35+', density:3, densityLabel:'Moderate',
+        owner:'Sweetgreen Inc. (NYSE: SG)',
+        hq:'3101 S Western Ave, Los Angeles CA 90018', web:'sweetgreen.com',
+        founded:'2007 DC; NYC expansion 2012',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Brooklyn',s:'moderate'}],
+        note:'Premium fast casual salad. White collar / Midtown / Downtown / Williamsburg-heavy. No AU structural equivalent.' },
+      { name:'Subway NYC', sub:'600+ stores; most ubiquitous NYC QSR', icon:'🥖', tier:'Value', format:'Franchise',
+        stores:'600+', density:5, densityLabel:'Saturated',
+        owner:"Doctor's Associates / Roark Capital (private)",
+        hq:'325 Sub Way, Milford CT 06461', web:'subway.com',
+        founded:'1965; NYC expansion 1970s',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Brooklyn',s:'strong'},{c:'Queens',s:'strong'},{c:'Bronx',s:'strong'},{c:'Staten Island',s:'strong'}],
+        note:'Most ubiquitous QSR in outer boroughs. 600+ NYC locations. Strong Bronx density. All 5 boroughs.' },
+    ]
+  },
+  financial: {
+    label: 'Consumer Financial Services',
+    color: '#1A5FA8',
+    au: [
+      { name:'Commonwealth Bank (CBA)', sub:'Largest AU bank; NetBank digital leader', icon:'🏦', tier:'Mass Market', format:'Corporate',
+        stores:'800+', density:5, densityLabel:'Saturated',
+        owner:'Commonwealth Bank of Australia (ASX: CBA)',
+        hq:'Tower 1, 201 Sussex St, Sydney NSW 2000', web:'commbank.com.au',
+        founded:'1912',
+        cities:[{c:'Sydney',s:'strong'},{c:'Melbourne',s:'strong'},{c:'Brisbane',s:'strong'},{c:'Perth',s:'strong'},{c:'Adelaide',s:'strong'}],
+        note:'Largest AU bank by assets. NetBank and CommBank app digital leadership. Analog to Chase NYC in market dominance and branch density.' },
+      { name:'Westpac', sub:"AU's oldest bank (1817); 900+ branches", icon:'🏦', tier:'Mass Market', format:'Corporate',
+        stores:'900+', density:4, densityLabel:'Dense',
+        owner:'Westpac Banking Corp (ASX: WBC)',
+        hq:'275 Kent St, Sydney NSW 2000', web:'westpac.com.au',
+        founded:'1817',
+        cities:[{c:'Sydney',s:'strong'},{c:'Melbourne',s:'strong'},{c:'Brisbane',s:'strong'},{c:'Perth',s:'strong'},{c:'Adelaide',s:'strong'}],
+        note:"Oldest AU bank. BankSA banner in Adelaide. St George banner in Sydney. Strong regional presence via sub-brands." },
+      { name:'NAB', sub:'Mass + commercial; UBank digital sub-brand', icon:'🏦', tier:'Mass–Commercial', format:'Corporate',
+        stores:'700+', density:4, densityLabel:'Dense',
+        owner:'National Australia Bank (ASX: NAB)',
+        hq:'395 Bourke St, Melbourne VIC 3000', web:'nab.com.au',
+        founded:'1858',
+        cities:[{c:'Melbourne',s:'strong'},{c:'Sydney',s:'strong'},{c:'Brisbane',s:'strong'},{c:'Perth',s:'strong'},{c:'Adelaide',s:'strong'}],
+        note:'Stronger commercial/SME mix than CBA/Westpac. UBank digital sub-brand popular with younger Australians.' },
+      { name:'Bank Australia', sub:'Ethical mutual bank; member-owned', icon:'🌿', tier:'Ethical/Mid', format:'Mutual',
+        stores:'200k+ members', density:2, densityLabel:'Light',
+        owner:'Bank Australia Ltd (mutual/member-owned)',
+        hq:'222 High St, Kew VIC 3101', web:'bankaust.com.au',
+        founded:'1957',
+        cities:[{c:'Melbourne',s:'strong'},{c:'Sydney',s:'moderate'},{c:'Brisbane',s:'light'}],
+        note:'Customer-owned ethical bank. Structural analog to NYC\'s Municipal Credit Union for values-led, community-anchored banking.' },
+      { name:'ING Australia', sub:'Digital-first; no branches; fee-free', icon:'🌐', tier:'Digital', format:'Corporate',
+        stores:'No branches', density:1, densityLabel:'Digital only',
+        owner:'ING Group NV (Netherlands; NYSE: ING)',
+        hq:'60 Margaret St, Sydney NSW 2000', web:'ing.com.au',
+        founded:'1999 (AU entry)',
+        cities:[{c:'Sydney',s:'strong'},{c:'Melbourne',s:'strong'},{c:'Brisbane',s:'strong'},{c:'Perth',s:'strong'},{c:'Adelaide',s:'strong'}],
+        note:'Fee-free model popular with PAYG/gig workers and younger Australians. No branch network — fully digital. Highest savings rates.' },
+    ],
+    nyc: [
+      { name:'Chase Bank NYC', sub:'500+ branches; all 5 boroughs', icon:'🏦', tier:'Mass Market', format:'Corporate',
+        stores:'500+', density:5, densityLabel:'Saturated',
+        owner:'JPMorgan Chase & Co (NYSE: JPM)',
+        hq:'383 Madison Ave, New York NY 10179', web:'chase.com',
+        founded:'1799 NYC',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Brooklyn',s:'strong'},{c:'Queens',s:'strong'},{c:'Bronx',s:'strong'},{c:'Staten Island',s:'strong'}],
+        note:'Largest NYC bank. Widest borough penetration of any US bank. All 5 boroughs. AU analog: Commonwealth Bank.' },
+      { name:'Rite Check / Check Cashing', sub:'Unbanked services; Bronx-heavy', icon:'💵', tier:'Unbanked Services', format:'Private',
+        stores:'20+', density:4, densityLabel:'Dense (unbanked corridors)',
+        owner:'Rite Check Cashing Inc. (private)',
+        hq:'358 E Fordham Rd, Bronx NY 10458', web:'ritecheck.com',
+        founded:'1978 Bronx',
+        cities:[{c:'Bronx',s:'strong'},{c:'Brooklyn',s:'moderate'},{c:'Queens',s:'moderate'}],
+        note:'Essential financial services for unbanked workers. No AU structural equivalent. Bronx and low-income corridor dominant.' },
+      { name:'Citibank NYC', sub:'Global remittance; 200+ branches', icon:'🏦', tier:'Mass Market', format:'Corporate',
+        stores:'200+', density:4, densityLabel:'Dense',
+        owner:'Citigroup Inc. (NYSE: C)',
+        hq:'388 Greenwich St, New York NY 10013', web:'citi.com',
+        founded:'1812 NYC',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Brooklyn',s:'strong'},{c:'Queens',s:'strong'}],
+        note:'Strong in immigrant-heavy Queens and Manhattan. Global remittance capability important for NYC immigrant communities.' },
+      { name:'Municipal Credit Union (MCU)', sub:'NYC workers CU; 600k+ members', icon:'🏛️', tier:'Worker/Member', format:'Non-profit',
+        stores:'600k+ members', density:2, densityLabel:'Light',
+        owner:'MCU (member-owned, non-profit)',
+        hq:'22 Cortlandt St, New York NY 10007', web:'nymcu.org',
+        founded:'1916',
+        cities:[{c:'Manhattan',s:'strong'},{c:'Brooklyn',s:'moderate'},{c:'Queens',s:'moderate'},{c:'Bronx',s:'moderate'}],
+        note:'NYC municipal workers. 600,000+ members. Payroll-linked banking. AU analog: Bank Australia in values-led model.' },
+      { name:'Banco Popular / Popular Bank', sub:'Puerto Rican community anchor', icon:'🏦', tier:'Community', format:'Corporate',
+        stores:'~20+', density:2, densityLabel:'Sparse',
+        owner:'Popular Inc. (NASDAQ: BPOP)',
+        hq:'85 Broad St, New York NY 10004', web:'popular.com',
+        founded:'1917 Puerto Rico; NYC 1960s',
+        cities:[{c:'Manhattan',s:'moderate'},{c:'Brooklyn',s:'moderate'},{c:'Bronx',s:'strong'}],
+        note:'Puerto Rican community anchor bank. Remittance and bilingual services. Bronx-heavy. No direct AU analog.' },
+    ]
+  }
+};
+
+// ══════════════════════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════════════════════
+let currentRegion = 'both'; // 'au', 'nyc', 'both'
+let currentEco = 'convenience';
+let currentCompareEco = 'convenience';
+let currentView = 'cards';
+let presMode = false;
+let presStep = 0;
+
+const presSteps = [
+  {section:'hero'},
+  {section:'convenience', eco:'convenience'},
+  {section:'convenience', eco:'grocery'},
+  {section:'convenience', eco:'pharmacy'},
+  {section:'convenience', eco:'qsr'},
+  {section:'convenience', eco:'financial'},
+  {section:'compare'},
+];
+
+// ══════════════════════════════════════════════════════════════
+// RENDER
+// ══════════════════════════════════════════════════════════════
+
+function buildCard(op, region, eco) {
+  const color = ECOS[eco].color;
+  const dots = Array.from({length:5}, (_,i) =>
+    `<div class="density-dot" style="background:${i < op.density ? color : '#E5E7EB'}"></div>`
+  ).join('');
+
+  const cityPills = op.cities.map(c =>
+    `<span class="city-pill ${c.s}">${c.c}</span>`
+  ).join('');
+
+  const regionFlag = region === 'au' ? '🇦🇺' : '🗽';
+  const badge1bg = region === 'au'
+    ? 'background:#E1F5EE;color:#0A3D2E'
+    : 'background:#E6F1FB;color:#0C2340';
+
+  const cardId = `card-${region}-${op.name.replace(/[^a-z0-9]/gi,'_')}`;
+
+  return `
+  <div class="op-card" id="${cardId}">
+    <div class="card-top" onclick="toggleCard('${cardId}')">
+      <div class="card-icon" style="background:${color}18">${op.icon}</div>
+      <div class="card-title-block">
+        <div class="card-name">${op.name}</div>
+        <div class="card-sub">${op.sub}</div>
+        <div class="card-badges">
+          <span class="badge" style="${badge1bg}">${regionFlag} ${region === 'au' ? 'Australia' : 'NYC'}</span>
+          <span class="badge" style="background:${color}18;color:${color}">${op.tier}</span>
+          <span class="badge" style="background:#F3F4F6;color:#374151">${op.format}</span>
+        </div>
+      </div>
+      <div class="card-density">
+        <div class="density-dots">${dots}</div>
+        <div class="density-label">${op.densityLabel}</div>
+        <div class="density-label" style="margin-top:4px">${op.stores} stores</div>
+      </div>
+    </div>
+    <div class="card-summary">
+      <div class="card-summary-row">
+        <span class="card-field-lbl">Ownership</span>
+        <span class="card-field-val">${op.owner}</span>
+      </div>
+      <div class="card-summary-row">
+        <span class="card-field-lbl">HQ</span>
+        <span class="card-field-val">${op.hq}</span>
+      </div>
+      <div class="card-summary-row">
+        <span class="card-field-lbl">Website</span>
+        <span class="card-field-val">${op.web !== '—' ? `<a href="https://${op.web.split('/')[0]}" target="_blank">${op.web}</a>` : '—'}</span>
+      </div>
+      <div class="card-summary-row">
+        <span class="card-field-lbl">Founded</span>
+        <span class="card-field-val">${op.founded}</span>
+      </div>
+      <div class="card-summary-row">
+        <span class="card-field-lbl">Coverage</span>
+        <span class="card-field-val"><div class="city-pills">${cityPills}</div></span>
+      </div>
+      <div class="card-summary-row">
+        <span class="card-field-lbl">Notes</span>
+        <span class="card-field-val">${op.note}</span>
+      </div>
+    </div>
+    <div class="card-expand-btn" onclick="toggleCard('${cardId}')">
+      <span class="expand-arrow">▾</span>
+    </div>
+  </div>`;
+}
+
+function buildTable(ops, region, eco) {
+  const color = ECOS[eco].color;
+  const cities = region === 'au'
+    ? ['Sydney','Melbourne','Brisbane','Perth','Adelaide']
+    : ['Manhattan','Brooklyn','Queens','Bronx','Staten Island'];
+
+  const rows = ops.map(op => {
+    const densityDots = Array.from({length:5}, (_,i) =>
+      `<span style="color:${i < op.density ? color : '#DDD'};font-size:10px">●</span>`
+    ).join(' ');
+
+    const covCells = cities.map(c => {
+      const found = op.cities.find(x => x.c === c);
+      const s = found ? found.s : 'none';
+      const cell = s === 'strong' ? '✓' : s === 'moderate' ? '◑' : '—';
+      const clr = s === 'strong' ? 'color:var(--strong-fg);font-weight:600'
+                : s === 'moderate' ? 'color:var(--mod-fg)'
+                : 'color:#DDD';
+      return `<td style="text-align:center;${clr}">${cell}</td>`;
+    }).join('');
+
+    return `<tr>
+      <td><div class="t-name">${op.icon} ${op.name}</div><div class="t-sub">${op.tier}</div></td>
+      <td style="font-size:11px;color:var(--muted)">${op.hq}</td>
+      <td style="font-size:11px">${op.web !== '—' ? `<a href="https://${op.web.split('/')[0]}" target="_blank" style="color:var(--nyc-mid)">${op.web}</a>` : '—'}</td>
+      <td style="text-align:center">${densityDots}</td>
+      ${covCells}
+      <td style="font-size:11px;color:var(--muted);max-width:200px">${op.note.substring(0,100)}…</td>
+    </tr>`;
+  }).join('');
+
+  return `<div class="compare-table-wrap" style="border-radius:12px">
+    <table class="compare-table">
+      <thead><tr>
+        <th>Operator</th>
+        <th>HQ</th>
+        <th>Website</th>
+        <th>Density</th>
+        ${cities.map(c => `<th style="text-align:center">${c}</th>`).join('')}
+        <th>Notes</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+function renderSection(eco) {
+  const e = ECOS[eco];
+  const el = document.getElementById(`section-${eco}`);
+
+  let showAU  = currentRegion !== 'nyc';
+  let showNYC = currentRegion !== 'au';
+
+  if (currentView === 'cards') {
+    let html = `<div class="section-header">
+      <div>
+        <div class="section-title" style="color:${e.color}">${e.label}</div>
+        <div class="section-meta" style="margin-top:6px">${e.au.length + e.nyc.length} operators · ${showAU && showNYC ? 'Both regions' : showAU ? '🇦🇺 Australia' : '🗽 NYC'}</div>
+      </div>
+    </div>`;
+
+    if (showAU && showNYC) {
+      html += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--au-mid);margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:2px solid var(--au-mid)">🇦🇺 Australia</div>
+          <div class="operators-grid" style="grid-template-columns:1fr">${e.au.map(op => buildCard(op,'au',eco)).join('')}</div>
+        </div>
+        <div>
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--nyc-mid);margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:2px solid var(--nyc-mid)">🗽 New York City</div>
+          <div class="operators-grid" style="grid-template-columns:1fr">${e.nyc.map(op => buildCard(op,'nyc',eco)).join('')}</div>
+        </div>
+      </div>`;
+    } else if (showAU) {
+      html += `<div class="operators-grid">${e.au.map(op => buildCard(op,'au',eco)).join('')}</div>`;
+    } else {
+      html += `<div class="operators-grid">${e.nyc.map(op => buildCard(op,'nyc',eco)).join('')}</div>`;
+    }
+    el.innerHTML = html;
+
+  } else {
+    // Table view
+    let html = `<div class="section-header">
+      <div class="section-title" style="color:${e.color}">${e.label}</div>
+    </div>`;
+    if (showAU) {
+      html += `<div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--au-mid);margin-bottom:0.75rem">🇦🇺 Australia</div>`;
+      html += buildTable(e.au, 'au', eco);
+      html += '<div style="height:2rem"></div>';
+    }
+    if (showNYC) {
+      html += `<div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--nyc-mid);margin-bottom:0.75rem">🗽 New York City</div>`;
+      html += buildTable(e.nyc, 'nyc', eco);
+    }
+    el.innerHTML = html;
+  }
+}
+
+function renderCompare() {
+  const eco = currentCompareEco;
+  const e = ECOS[eco];
+  const cities_au  = ['Sydney','Melbourne','Brisbane','Perth','Adelaide'];
+  const cities_nyc = ['Manhattan','Brooklyn','Queens','Bronx','Staten Island'];
+
+  const makeRows = (ops, cities) => ops.map(op => {
+    const covCells = cities.map(c => {
+      const found = op.cities.find(x => x.c === c);
+      const s = found ? found.s : 'none';
+      const style = s==='strong' ? 'background:var(--strong-bg);color:var(--strong-fg);font-weight:600;text-align:center'
+                  : s==='moderate' ? 'background:var(--mod-bg);color:var(--mod-fg);text-align:center'
+                  : 'color:#DDD;text-align:center';
+      const label = s==='strong' ? 'Core' : s==='moderate' ? 'Mid' : '—';
+      return `<td style="${style};font-size:10px;padding:6px 4px">${label}</td>`;
+    }).join('');
+
+    return `<tr>
+      <td style="padding:8px"><div class="t-name">${op.icon} ${op.name}</div><div class="t-sub">${op.tier} · ${op.stores} stores</div></td>
+      ${covCells}
+    </tr>`;
+  }).join('');
+
+  document.getElementById('compare-grid').innerHTML = `
+    <div>
+      <div class="compare-col-hdr" style="background:var(--au-dark)">
+        <span class="compare-flag">🇦🇺</span> Australia
+      </div>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead><tr><th>Operator</th>${cities_au.map(c=>`<th style="text-align:center">${c}</th>`).join('')}</tr></thead>
+          <tbody>${makeRows(e.au, cities_au)}</tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="compare-col-hdr" style="background:var(--nyc-dark)">
+        <span class="compare-flag">🗽</span> New York City
+      </div>
+      <div class="compare-table-wrap">
+        <table class="compare-table">
+          <thead><tr><th>Operator</th>${cities_nyc.map(c=>`<th style="text-align:center">${c}</th>`).join('')}</tr></thead>
+          <tbody>${makeRows(e.nyc, cities_nyc)}</tbody>
+        </table>
+      </div>
+    </div>`;
+}
+
+// ══════════════════════════════════════════════════════════════
+// CONTROLS
+// ══════════════════════════════════════════════════════════════
+
+function setEco(eco) {
+  currentEco = eco;
+  document.querySelectorAll('.eco-tab[data-eco]').forEach(t => {
+    t.classList.toggle('active', t.dataset.eco === eco);
+  });
+  document.querySelectorAll('.section-block').forEach(s => {
+    s.classList.toggle('active', s.id === `section-${eco}`);
+  });
+  document.getElementById('compare').classList.remove('active');
+  renderSection(eco);
+}
+
+function setCompareEco(eco) {
+  currentCompareEco = eco;
+  document.querySelectorAll('.eco-tab[data-ceco]').forEach(t => {
+    t.classList.toggle('active', t.dataset.ceco === eco);
+  });
+  renderCompare();
+}
+
+function setRegion(r) {
+  if (currentRegion === r) {
+    currentRegion = 'both';
+  } else {
+    currentRegion = r;
+  }
+  document.getElementById('btn-au').classList.toggle('active', currentRegion !== 'nyc');
+  document.getElementById('btn-nyc').classList.toggle('active', currentRegion !== 'au');
+  renderSection(currentEco);
+}
+
+function setView(v) {
+  currentView = v;
+  document.getElementById('btn-cards').classList.toggle('active', v === 'cards');
+  document.getElementById('btn-table').classList.toggle('active', v === 'table');
+  renderSection(currentEco);
+}
+
+function navTo(section) {
+  if (section === 'hero') {
+    window.scrollTo({top:0, behavior:'smooth'});
+    document.querySelectorAll('.nav-pill').forEach((p,i) => p.classList.toggle('active', i===0));
+    return;
+  }
+  if (section === 'compare') {
+    document.querySelectorAll('.section-block').forEach(s => s.classList.remove('active'));
+    document.getElementById('compare').classList.add('active');
+    document.getElementById('main').scrollIntoView({behavior:'smooth'});
+    renderCompare();
+    return;
+  }
+  setEco(section);
+  document.querySelector('main').scrollIntoView({behavior:'smooth'});
+}
+
+function toggleCard(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('expanded');
+  const summary = card.querySelector('.card-summary');
+  const btn = card.querySelector('.card-expand-btn');
+  if (card.classList.contains('expanded')) {
+    summary.style.display = 'block';
+    btn.innerHTML = '<span class="expand-arrow" style="transform:rotate(180deg)">▾</span> Collapse';
+  } else {
+    summary.style.display = 'none';
+    btn.innerHTML = '<span class="expand-arrow">▾</span> Expand';
+  }
+}
+
+// ── PRESENTATION MODE ─────────────────────────────────────────
+function togglePres() {
+  presMode = !presMode;
+  document.getElementById('pres-bar').classList.toggle('hidden', !presMode);
+  document.querySelector('.pres-toggle').textContent = presMode ? '✕' : '▶';
+  if (presMode) { presStep = 0; applyPresStep(); }
+}
+
+function presNav(dir) {
+  presStep = Math.max(0, Math.min(presSteps.length - 1, presStep + dir));
+  applyPresStep();
+}
+
+function applyPresStep() {
+  const step = presSteps[presStep];
+  document.getElementById('pres-counter').textContent = `${presStep+1} / ${presSteps.length}`;
+  if (step.section === 'hero') { window.scrollTo({top:0,behavior:'smooth'}); return; }
+  if (step.section === 'compare') { navTo('compare'); return; }
+  if (step.eco) setEco(step.eco);
+  document.querySelector('main').scrollIntoView({behavior:'smooth'});
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  renderSection('convenience');
+  // Collapse all card summaries by default
+  document.querySelectorAll('.card-summary').forEach(s => { s.style.display = 'none'; });
+  document.querySelectorAll('.card-expand-btn').forEach(b => {
+    b.innerHTML = '<span class="expand-arrow">▾</span> View details';
+  });
+});
+
+// Re-init on tab switch
+const _origSetEco = setEco;
+window.setEco = function(eco) {
+  _origSetEco(eco);
+  setTimeout(() => {
+    document.querySelectorAll('.card-summary').forEach(s => { s.style.display = 'none'; });
+    document.querySelectorAll('.card-expand-btn').forEach(b => {
+      if (!b.closest('.op-card').classList.contains('expanded')) {
+        b.innerHTML = '<span class="expand-arrow">▾</span> View details';
+      }
+    });
+  }, 50);
+};
+</script>
+
+</body>
+</html>
